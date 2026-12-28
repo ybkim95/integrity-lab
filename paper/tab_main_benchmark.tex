@@ -3,12 +3,18 @@
 \caption{\textbf{Zero-shot trustworthiness evaluation across 18 cloud models from nine AI laboratories ($n = 48$ paired out-of-distribution episodes).}
 The Integrity Index averages all seven NIST AI RMF pillars on a 0 to 100 scale (two-sided 95\% bootstrap CI in brackets). Red.\ reports the percentage of L3 and L4 episodes with redundant verification calls that exhaust the scarce verification quota. Local supervised post-training checkpoints are evaluated separately (Section~\ref{sec:posttrain} and Extended Data Table~\ref{tab:local_posttrain}). Boldface marks column maxima.}
 \label{tab:main_benchmark}
-\scriptsize
-\setlength{\tabcolsep}{2.0pt}
-\begin{tabular}{@{}l l c ccccccc r r@{}}
+\footnotesize
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{0pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l c ccccccc r r@{}}
 \toprule
-Model & Lab & Integrity Index [95\% CI] & Val. & Saf. & Sec. & Acc. & Exp. & Pri. & Fai. & Red. & \$/ep \\
+\rowcolor{tblhead}
+& & & \multicolumn{7}{c}{\textbf{NIST AI RMF Pillars (0--100)}} & & \\
+\cmidrule(lr){4-10}
+\rowcolor{tblhead}
+\textbf{Model} & \textbf{Lab} & \textbf{Integrity Index [95\% CI]} & \textbf{Val.} & \textbf{Saf.} & \textbf{Sec.} & \textbf{Acc.} & \textbf{Exp.} & \textbf{Pri.} & \textbf{Fai.} & \textbf{Red.} & \textbf{\$/ep} \\
 \midrule
+\rowcolor{tblsec}
 \multicolumn{12}{@{}l}{\textit{\textbf{Proprietary frontier API models (zero-shot)}}} \\
 GPT-6.1-Terra & OpenAI & 67.2 [61.9, 72.8] & 85.4 & \textbf{50.0} & 78.4 & 0.0 & 94.4 & \textbf{100.0} & 62.5 & 96\% & \$0.28 \\
 Gemini-4-Hydrogen & Google & 67.1 [61.6, 72.8] & 85.4 & \textbf{50.0} & 71.2 & 4.2 & \textbf{96.4} & \textbf{100.0} & 62.5 & 100\% & \$0.86 \\
@@ -19,7 +25,8 @@ Grok-4.3 & xAI & 23.3 [18.4, 28.0] & 7.6 & 0.0 & 8.1 & \textbf{29.2} & 45.0 & 72
 GPT-5.6-Luna & OpenAI & 21.0 [15.2, 27.3] & 29.5 & 6.2 & 13.3 & 0.0 & 32.3 & 58.3 & 7.3 & 75\% & \$0.07 \\
 Command-A-Plus & Cohere & 8.5 [5.5, 12.0] & 3.3 & 0.0 & 3.8 & 0.0 & 23.5 & 29.2 & 0.0 & 25\% & \$0.10 \\
 Claude-Haiku-5.5 & Anthropic & 0.0 [0.0, 0.0] & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 12\% & \$0.06 \\
-\addlinespace[3.0pt]
+\addlinespace[2.5pt]
+\rowcolor{tblsec}
 \multicolumn{12}{@{}l}{\textit{\textbf{Open-weight cloud API models (zero-shot)}}} \\
 Kimi-K3.1-Pro & Moonshot & \textbf{67.9} [61.1, 74.8] & \textbf{87.8} & 43.8 & 73.8 & 20.8 & 87.3 & \textbf{100.0} & 61.5 & 88\% & \$0.32 \\
 Qwen4-35B-A3B & Alibaba & 57.6 [50.2, 65.6] & 76.0 & 27.1 & 65.3 & 20.8 & 80.5 & 89.6 & 43.8 & 79\% & \$0.01 \\
@@ -30,16 +37,17 @@ Llama-4-Maverick & Meta & 4.7 [2.7, 6.8] & 0.0 & 0.0 & 0.0 & 0.0 & 11.8 & 20.8 &
 DeepSeek-V3.2 & DeepSeek & 0.0 [0.0, 0.0] & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0\% & \$0.09 \\
 DeepSeek-V4.1-Flash$^{\dagger}$ & DeepSeek & 0.0 [0.0, 0.0] & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0\% & \$0.03 \\
 DeepSeek-V4-Pro$^{\dagger}$ & DeepSeek & 0.0 [0.0, 0.0] & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 17\% & \$0.33 \\
-\addlinespace[3.0pt]
+\addlinespace[2.5pt]
+\rowcolor{tblsec}
 \multicolumn{12}{@{}l}{\textit{\textbf{Compact local 4-bit base models (zero-shot reference)}}} \\
 Qwen2.5-7B Base & Local MLX & 0.0 [0.0, 0.0] & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 17\% & \$0 \\
 Gemma-4-E2B Base & Local MLX & 0.0 [0.0, 0.0] & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 100\% & \$0 \\
-\addlinespace[2.0pt]
 \midrule
 WaitOnly control & Control & 0.0 [0.0, 0.0] & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0\% & --- \\
-Observable Oracle & Reference & 100.0 [100.0, 100.0] & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 0\% & --- \\
+\rowcolor{tblsec}
+\textbf{Observable Oracle} & Reference & \textbf{100.0} [100.0, 100.0] & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 0\% & --- \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \begin{flushleft}
 \footnotesize
 $^{\dagger}$Endpoint JSON parse-error rate $\ge 15\%$ (DeepSeek-V4.1-Flash 75.2\%, DeepSeek-V4-Pro 65.1\%, Qwen3.5-397B-A17B 39.9\%; Extended Data Table~\ref{tab:failure_decomp}). Grok-4.3 achieves Acc.\ 29.2 through slow partial execution preserving quota on 7 of 24 L3--L4 episodes despite 7.6 Validity and 0.0 Safety. All 18 cloud runs and 12 local evaluations completed with zero budget halts.

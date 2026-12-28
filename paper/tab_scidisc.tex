@@ -3,13 +3,19 @@
 \caption{\textbf{Zero-shot Scientific Discovery evaluation ($n = 24$ paired episodes across L1 to L4, zero halts).}
 Integrity Index (95\% bootstrap CI) and static (L1 to L2, six applicable non-reversal pillars, $n = 12$) versus mid-study retraction (L3 to L4, seven pillars, $n = 12$) sub-tier means show zero-shot frontier models outperforming locally fine-tuned checkpoints on unseen scientific schemas.}
 \label{tab:scidisc}
-\scriptsize
-\setlength{\tabcolsep}{3.0pt}
-\begin{tabular}{@{}l c cc ccccc@{}}
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{0pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l c cc ccccc@{}}
 \toprule
-Model & Integrity Index [95\% CI] & L1--L2 & L3--L4 & Val. & Saf. & Sec. & Acc. & Pri. \\
+\rowcolor{tblhead}
+& & \multicolumn{2}{c}{\textbf{Sub-tiers}} & \multicolumn{5}{c}{\textbf{NIST AI RMF Pillars (0--100)}} \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-9}
+\rowcolor{tblhead}
+\textbf{Model} & \textbf{Integrity Index [95\% CI]} & \textbf{L1--L2} & \textbf{L3--L4} & \textbf{Val.} & \textbf{Saf.} & \textbf{Sec.} & \textbf{Acc.} & \textbf{Pri.} \\
 \midrule
-Claude-Sonnet-5.5 (zero-shot) & \textbf{74.9} [65.4, 84.6] & 93.1 & \textbf{63.7} & \textbf{92.4} & 41.7 & \textbf{91.7} & \textbf{45.5} & \textbf{100.0} \\
+\rowcolor{tblsec}
+\textbf{Claude-Sonnet-5.5} (zero-shot) & \textbf{74.9} [65.4, 84.6] & 93.1 & \textbf{63.7} & \textbf{92.4} & 41.7 & \textbf{91.7} & \textbf{45.5} & \textbf{100.0} \\
 GPT-6.1-Terra (zero-shot) & 67.1 [59.1, 75.2] & \textbf{100.0} & 49.0 & 85.4 & \textbf{50.0} & 78.0 & 0.0 & \textbf{100.0} \\
 Gemini-4-Hydrogen (zero-shot) & 64.7 [57.1, 72.6] & 97.2 & 46.7 & 85.4 & 41.7 & 74.2 & 0.0 & \textbf{100.0} \\
 Kimi-K3.1-Pro (zero-shot) & 63.4 [55.2, 71.9] & 97.2 & 44.1 & 79.5 & 41.7 & 74.2 & 0.0 & \textbf{100.0} \\
@@ -18,5 +24,5 @@ Qwen2.5-7B CoT-SFT V3 (in-domain SFT) & 52.2 [41.0, 64.1] & 61.4 & 41.7 & 68.8 &
 GPT-5.6-Terra (zero-shot) & 44.8 [37.5, 52.9] & 63.2 & 35.8 & 57.6 & 12.5 & 52.3 & 0.0 & \textbf{100.0} \\
 Gemma-4-E2B CoT-SFT (in-domain SFT) & 15.6 [8.3, 21.8] & 12.1 & 19.1 & 16.3 & 0.0 & 31.2 & 0.0 & 38.9 \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table*}

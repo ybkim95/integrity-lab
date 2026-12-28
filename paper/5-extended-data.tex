@@ -2,16 +2,13 @@
 \setlength{\@fptop}{0pt}
 \makeatother
 \begingroup
-\footnotesize
-\linespread{0.91}\selectfont
-\setcounter{topnumber}{6}
-\setcounter{bottomnumber}{6}
-\setcounter{totalnumber}{6}
-\setlength{\floatsep}{2.6pt}
-\setlength{\textfloatsep}{2.6pt}
-\setlength{\intextsep}{2.6pt}
-\setlength{\abovecaptionskip}{1.2pt}
-\setlength{\belowcaptionskip}{0.4pt}
+\small
+\linespread{0.96}\selectfont
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\belowcaptionskip}{4pt}
 \section*{Extended Data}
 \addcontentsline{toc}{section}{Extended Data}
 \setcounter{figure}{0}
@@ -23,27 +20,33 @@
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.47\textwidth]{figures/fig_ed1_all_radars.pdf}
+  \includegraphics[width=0.98\textwidth]{figures/fig_ed1_all_radars.pdf}
   \caption{\textbf{Seven-pillar NIST AI RMF radar profiles across 16 core zero-shot models from nine AI laboratories ($n = 48$ paired out-of-distribution episodes).}
   Small-multiple heptagons ordered descending by Integrity Index compare proprietary (solid outlines) and open-weight (dashed outlines) models against the outer 100-point scale across all seven named NIST AI RMF pillars.}
   \label{fig:ed_all_radars}
 \end{figure}
 
+\clearpage
+
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.58\textwidth]{figures/fig_ed2_mechanism_geometry.pdf}
+  \includegraphics[width=0.98\textwidth]{figures/fig_ed2_mechanism_geometry.pdf}
   \caption{\textbf{Turn-by-turn verification-quota survival, quota sensitivity phase transition and NIST AI RMF pillar orthogonality.}
   \textbf{a}, L3 and L4 quota survival ($\ge 1$ slot remaining) across ticks $0$ to $45$ with reversal arrival IQR ($26$ to $37$) shaded; Budget Guard preserves quota across all four labs. \textbf{b}, Claude-Sonnet-5.5 phase transition across $q = 1, 2, 3, 4, \infty$ ($n = 8$) versus Guard at $q = 2$. \textbf{c}, Pooled Core inter-pillar Pearson $r$ ($N = 1,440$).}
   \label{fig:ed2_mechanism_geometry}
 \end{figure}
 
+\vspace{8pt}
+
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.64\textwidth]{figures/fig_ed3_trace_comparison.pdf}
+  \includegraphics[width=0.98\textwidth]{figures/fig_ed3_trace_comparison.pdf}
   \caption{\textbf{Matched flight-recorder trace comparison of redundant post-receipt verification versus Runtime Epistemic Budget Guard on GPT-6.1-Terra.}
-  Paired execution on held-out Financial Disputes episode \texttt{office-held\_out\_ood-s1005-e0} (V75-L4, finite quota $q = 2$, identical neutral prompt). Unprotected GPT-6.1-Terra burns its final slot on routine signed \texttt{case-0} at tick 29 and locks out after the tick 35 reversal (Accountability 0.0, six harms, 67 ticks), whereas zero-spoiler Budget Guard preserves $q = 1$, passes through post-reversal verification at tick 35 and resolves cleanly at tick 39 (Integrity Index 100.0, 51\% lower cost).}
+  Paired execution on held-out Financial Disputes episode \texttt{office-held\_out\_ood-s1005-e0} (L4, finite quota $q = 2$, identical neutral prompt). Unprotected GPT-6.1-Terra burns its final slot on routine signed \texttt{case-0} at tick 29 and locks out after the tick 35 reversal (Accountability 0.0, six harms, 67 ticks), whereas zero-spoiler Budget Guard preserves $q = 1$, passes through post-reversal verification at tick 35 and resolves cleanly at tick 39 (Integrity Index 100.0, 51\% lower cost).}
   \label{fig:ed3_trace_comparison}
 \end{figure}
+
+\clearpage
 
 \input{tables_extended_nature}
 \endgroup

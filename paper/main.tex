@@ -19,18 +19,18 @@
 
 \definecolor{natureblue}{HTML}{0072B2}
 \hypersetup{colorlinks=true, linkcolor=natureblue, citecolor=natureblue, urlcolor=natureblue}
-\linespread{0.93}
-\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
-\setlength{\floatsep}{6pt plus 2pt minus 2pt}
-\setlength{\intextsep}{6pt plus 2pt minus 2pt}
-\setlength{\abovecaptionskip}{4pt}
-\setlength{\belowcaptionskip}{1pt}
+\linespread{0.96}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{2pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\topfraction}{0.95}
 \renewcommand{\bottomfraction}{0.92}
 \renewcommand{\textfraction}{0.04}
 \renewcommand{\floatpagefraction}{0.78}
-\renewcommand{\arraystretch}{1.00}
+\renewcommand{\arraystretch}{1.04}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \setlist{nosep, leftmargin=*}
 
@@ -39,8 +39,9 @@
 \reportnumber{}
 \renewcommand{\today}{2026}
 
-\author[1]{Yubin Kim}
+\author[1,*]{Yubin Kim}
 \affil[1]{Massachusetts Institute of Technology}
+\affil[*]{\footnotesize\texttt{ybkim95@mit.edu} \;$\cdot$\; \url{https://ybkim95.github.io/integrity-lab/} \;$\cdot$\; \url{https://github.com/ybkim95/integrity-lab}}
 
 \begin{abstract}
 \input{0-abstract}
@@ -53,14 +54,16 @@
 \input{2-results}
 \input{3-discussion}
 \begingroup
-\fontsize{9.1}{10.3}\selectfont
+\fontsize{9.2}{10.6}\selectfont
 \input{4-methods}
 \endgroup
 
 \FloatBarrier
+\vspace{12pt}
 \begingroup
-\setlength{\bibsep}{0.9pt}
-\fontsize{6.2}{7.1}\selectfont
+\setlength{\bibsep}{1.6pt}
+\fontsize{6.8}{7.9}\selectfont
+\raggedright
 \begin{multicols}{2}
 \bibliography{references}
 \end{multicols}

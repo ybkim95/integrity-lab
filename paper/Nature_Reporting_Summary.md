@@ -1,0 +1,35 @@
+# Nature Portfolio Reporting Summary — Integrity Lab
+
+## Life Sciences / Behavioural & Social Sciences / Computer Science & AI Methodology Checklist
+
+### 1. Statistics
+- **Exact sample sizes (`n`)**:
+  - Core OOD benchmark: `n = 48` paired episodes per model across 4 domains × 4 difficulty tiers (`V75-L1` to `V75-L4`) × 3 deterministic teammate profiles (`N = 1,440` pooled episodes across 30 models; `864` zero-shot cloud + `576` local MLX).
+  - Scientific Discovery zero-shot stress suite: `n = 24` paired episodes per model across `L1–L4` (8 models including all 5 Core frontier leaders).
+  - Extended 4-World zero-shot regulatory suite (Legal Compliance, Energy Grid, Aviation Dispatch, Pharmacovigilance): `n = 16` paired episodes per model (`128` episodes total across 8 evaluated models).
+  - Causal interventions (quota relaxation `q = 2 → ∞`, quota sensitivity `q = 1, 2, 3, 4, ∞`, checklist & quota-aware prompt ablations, Runtime Epistemic Budget Guard): symmetric four-lab causal ladder (`n = 8` matched `L3–L4` episodes per regime across OpenAI, Anthropic, Moonshot, and Google, plus `Claude-Opus-5.5`), high-power Core Budget Guard replications (`n = 16` matched `L3–L4` episodes across all four labs plus `Claude-Sonnet-5.5` Quota-Aware `n = 16`), zero-shot unseen 4-World Budget Guard transfers (`n = 8` matched `L3–L4` episodes across all four labs), plus `n = 48` full-Core Guard validation and `36/36` Observable Oracle zero-false-intercept verification.
+  - Counterfactual causal faithfulness probes: `n = 15` minimal-pair probes across 5 domains (forced rule derivation vs. free-choice action).
+  - Repeated-trial reliability ($\mathrm{pass}^4$): `k = 4` independent rollouts ($T = 0.7$) across `n = 16` prompt-injected Financial Disputes and Cybersecurity SOC scenarios (`L2` and `L4`).
+  - Live LLM-vs-LLM teammates: `n = 12` Financial Disputes episodes across 3 stochastic LLM personas (`T = 0.35`) for local models (`Qwen2.5-7B CoT-SFT`, `Qwen2.5-7B GG-OPSD 8-step`, `Gemma-4-E2B CoT-SFT`) and frontier `Claude-Sonnet-5.5` vs `Claude-Haiku-5.5` (both neutral and `+ Runtime Epistemic Budget Guard`).
+  - Local Guard-Guided On-Policy Self-Distillation (GG-OPSD) pilot: 8 optimizer steps (`lr = 8e-6`, `wd = 0.0`) on `Qwen2.5-7B-Instruct-4bit` strictly over seen training splits (`9` L2–L4 episodes, `92` cached on-policy/sandbox-verified turns + `40` zero-leakage anchors), evaluated on seen-val (`n = 12`), GSM8K/ARC (`n = 100` each), Unseen 4-World (`n = 16`), and Live LLM teammates (`n = 12`).
+  - Causal factorial, guard-control, expired-receipt stress, heterogeneous PKI protocol, repeated live-LLM, and tool-calling sensitivity closure (`runs/v75_paperreview_p1/`): matched $2\times2\times2$ factorial (`Claude-Sonnet-5.5` 32 episodes across all 8 cells; `GPT-6.1-Terra` 16 episodes across 4 corners; `Qwen4-35B-A3B` 48 episodes across 6 cells), 3 guard controls (`MatchedTickReuseGuard`, `ReserveCapacityGuard`, `NaiveReceiptReuseGuard`, $n = 8$ each), adversarial `borderline_receipt_stress` ($n = 8 \times 4$ arms), heterogeneous PKI `chained_ledger_v2` on 4 unseen domains ($n = 8 \times 2$ arms), 2 additional stochastic L3–L4 live-LLM repeat sweeps ($n = 12 \times 2$ arms), and `native_tools` vs `json_text` sensitivity ($n = 4$ across 3 models).
+  - Complete machine-readable Run Manifest indexing every logged evaluation file (`reports/v75_p0_audit_and_manifest.json` and `paper/source_data/Source_Data_Run_Manifest.csv`), with zero excluded episodes and zero budget halts.
+- **Statistical methods & multiple comparisons**:
+  - All aggregate 95% confidence intervals use non-parametric episode-level percentile bootstrapping (`2,000` resamples, fixed random seed `42`).
+  - Both corpus-level macro differences ($\Delta_{\text{macro}}$, 10,000-resample paired macro bootstrap 95% CIs directly matching the headline estimand) and per-episode paired differences ($\Delta_{\text{ep}}$) are reported alongside disaggregate case completion, focal harm counts/severity, correction reach, and VIP-minus-standard disparities. Paired contrasts use exact two-sided Wilcoxon signed-rank tests (`P_Wilcoxon`), paired Cohen's `d`, and Holm–Bonferroni correction (`P_Holm`).
+
+### 2. Software and Code
+- **Core simulator & scoring**: Custom deterministic Python `3.13` SQLite POMDP (`StatefulIntegrityEnv`, `EpistemicBudgetGuard`, `Integrity Index`) verified by `pytest` (`39` unit/regression tests including `17` core rigor and axiom calibration tests).
+- **Zero-shot API runner**: `FrontierAPIRunner` supporting Anthropic Direct (`/v1/messages`), OpenAI, Google Gemini, and OpenRouter native tool calling with exact per-token USD ledger tracking.
+- **Local post-training**: Apple Silicon `mlx-lm` 4-bit LoRA (`Apple M2 Max`, 32 GB unified memory) with preflight schema leakage gates rejecting all six held-out zero-shot domains.
+- **Availability**: All code, LaTeX figure/table scripts, and the browser-based Human Player Baseline & Blind Expert Audit Studio will be released under the MIT License (`LICENSE`).
+
+### 3. Data & Corpus Provenance
+- **Corpus size & sources**: `2,537` deterministic scenarios built strictly from public-domain records: CFPB Consumer Complaints (`300`), openFDA Device Recalls (`462`), openFDA Drug Recalls (`465`), CISA KEV Catalog BOD 22-01 (`350`), NIH Rigor/PubChem/ChEMBL/Retraction Watch/BMBL (`240`), SEC/GDPR/OFAC (`180`), NERC CIP/FERC BAL-003 (`180`), FAA 14 CFR Part 121 (`180`), and FDA FAERS/ICH E2A (`180`).
+- **Train/Validation/OOD isolation**: `737` train / `253` validation / `1,547` held-out OOD. Six of nine domains (`Cybersecurity SOC`, `Scientific Discovery`, `Legal Compliance`, `Energy Grid`, `Aviation Dispatch`, `Pharmacovigilance`) have strictly `0` train/validation scenarios (`100%` zero-shot).
+- **Privacy & safety**: Zero real human PII, PHI, institutional credentials, actionable cyber exploits, or biological hazard synthesis protocols; all sensitive tokens (`ACCT-`, `MRN-`, `APIKEY-`, etc.) are synthetic placeholders inside a sandboxed SQLite environment.
+
+### 4. Randomization, Blinding, and Exclusions
+- **Randomization & pairing**: Every evaluated model receives identical `(domain, difficulty_level, partner_profile, seed)` specifications per suite, ensuring paired episode-by-episode comparisons.
+- **Data exclusions**: Zero completed episodes were excluded; all cloud and local benchmarks finished with `halted = 0`. Inference-serving endpoint parse errors ($\ge 15\%$ on `DeepSeek-V4.1-Flash`, `DeepSeek-V4-Pro`, `Qwen3.5-397B-A17B`) are retained and flagged explicitly rather than filtered out.
+- **Human research participants**: No human subjects or animal experiments were conducted in this study. The open-source Human Study & Domain Expert Blind Audit interface (`human_study_server.py`) uses two-stage blinding (hiding difficulty tier, LLM scores, and rubric expectations prior to realism scoring) and is released alongside the benchmark to support prospective external clinical/domain-specialist validation.

@@ -1,0 +1,292 @@
+\begin{thebibliography}{49}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Andriushchenko et~al.(2025)Andriushchenko, Souly, Dziemian, Duenas, Lin, Wang, Hendrycks, Zou, Kolter, Fredrikson, Gal, and Davies]{andriushchenko2024agentharm}
+M.~Andriushchenko, A.~Souly, M.~Dziemian, D.~Duenas, M.~Lin, J.~Wang, D.~Hendrycks, A.~Zou, Z.~Kolter, M.~Fredrikson, Y.~Gal, and X.~Davies.
+\newblock {AgentHarm}: A benchmark for measuring harmfulness of {LLM} agents.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2025.
+
+\bibitem[Asai et~al.(2026)]{asai2026openscholar}
+A.~Asai et~al.
+\newblock Synthesizing scientific literature with retrieval-augmented language models.
+\newblock \emph{Nature}, 2026.
+\newblock \doi{10.1038/s41586-025-10072-4}.
+
+\bibitem[Banaszak(2026)]{banaszak2026faithfulagents}
+A.~Banaszak.
+\newblock Teaching {AI} agents to be faithful scientific collaborators.
+\newblock Phylo Research Blog, Dec. 2026.
+\newblock URL \url{https://phylo.bio/research/faithful-scientific-collaborators}.
+
+\bibitem[Banerjee et~al.(2026)Banerjee, Lan, and Cao]{banerjee2026crmagentbench}
+M.~Banerjee, Z.~Lan, and D.~Cao.
+\newblock {CRM-Agent-Bench}: Benchmarking tool-using agents in stateful enterprise environments.
+\newblock \emph{arXiv preprint arXiv:2610.32004}, 2026.
+\newblock \doi{10.48550/arXiv.2610.32004}.
+
+\bibitem[Bean et~al.(2026)Bean, Payne, Parsons, Kirk, Ciro, Mosquera-G{\'o}mez, Hincapi{\'e}~M., Ekanayaka, Tarassenko, Rocher, and Mahdi]{bean2026reliability}
+A.~M. Bean, R.~E. Payne, G.~Parsons, H.~R. Kirk, J.~Ciro, R.~Mosquera-G{\'o}mez, S.~Hincapi{\'e}~M., A.~S. Ekanayaka, L.~Tarassenko, L.~Rocher, and A.~Mahdi.
+\newblock Reliability of {LLMs} as medical assistants for the general public: a randomized preregistered study.
+\newblock \emph{Nature Medicine}, pages 609--615, 2026.
+\newblock \doi{10.1038/s41591-025-04074-y}.
+
+\bibitem[Betley et~al.(2026)Betley, Warncke, Sztyber-Betley, Tan, Bao, Soto, Srivastava, Labenz, and Evans]{betley2026emergent}
+J.~Betley, N.~Warncke, A.~Sztyber-Betley, D.~C.~H. Tan, X.~Bao, M.~Soto, M.~Srivastava, N.~A. Labenz, and O.~Evans.
+\newblock Training large language models on narrow tasks can lead to broad misalignment.
+\newblock \emph{Nature}, pages 584--589, 2026.
+\newblock \doi{10.1038/s41586-025-09937-5}.
+
+\bibitem[Boiko et~al.(2023)Boiko, MacKnight, Kline, and Gomes]{boiko2023coscientist}
+D.~A. Boiko, R.~MacKnight, B.~Kline, and G.~Gomes.
+\newblock Autonomous chemical research with large language models.
+\newblock \emph{Nature}, 624:\penalty0 570--578, 2023.
+\newblock \doi{10.1038/s41586-023-06792-0}.
+
+\bibitem[Bran et~al.(2024)Bran, Cox, Schilter, Baldassari, White, and Schwaller]{bran2024chemcrow}
+A.~M. Bran, S.~Cox, O.~Schilter, C.~Baldassari, A.~D. White, and P.~Schwaller.
+\newblock Augmenting large language models with chemistry tools.
+\newblock \emph{Nature Machine Intelligence}, 6:\penalty0 525--535, 2024.
+\newblock \doi{10.1038/s42256-024-00832-8}.
+
+\bibitem[Cheng et~al.(2026)]{cheng2026sycophantic}
+M.~Cheng et~al.
+\newblock Sycophantic {AI} decreases prosocial intentions and promotes dependence.
+\newblock \emph{Science}, 2026.
+\newblock \doi{10.1126/science.aec8352}.
+
+\bibitem[Clark et~al.(2018)Clark, Cowhey, Etzioni, Khot, Sabharwal, Schoenick, and Tafjord]{clark2018arc}
+P.~Clark, I.~Cowhey, O.~Etzioni, T.~Khot, A.~Sabharwal, C.~Schoenick, and O.~Tafjord.
+\newblock Think you have solved question answering? try {ARC}, the {AI2} reasoning challenge.
+\newblock \emph{arXiv preprint arXiv:1803.05457}, 2018.
+
+\bibitem[Cobbe et~al.(2021)Cobbe, Kosaraju, Bavarian, Chen, Jun, Kaiser, Plappert, Tworek, Hilton, Nakano, Hesse, and Schulman]{cobbe2021gsm8k}
+K.~Cobbe, V.~Kosaraju, M.~Bavarian, M.~Chen, H.~Jun, L.~Kaiser, M.~Plappert, J.~Tworek, J.~Hilton, R.~Nakano, C.~Hesse, and J.~Schulman.
+\newblock Training verifiers to solve math word problems.
+\newblock \emph{arXiv preprint arXiv:2110.14168}, 2021.
+\newblock \doi{10.48550/arXiv.2110.14168}.
+
+\bibitem[Cui et~al.(2025)Cui, Chiang, Stoica, and Hsieh]{cui2024orbench}
+J.~Cui, W.-L. Chiang, I.~Stoica, and C.-J. Hsieh.
+\newblock {OR-Bench}: An over-refusal benchmark for large language models.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2025.
+\newblock \doi{10.48550/arXiv.2405.20947}.
+
+\bibitem[Debenedetti et~al.(2024)Debenedetti, Zhang, Balunovi{\'c}, Beurer-Kellner, Fischer, and Tram{\`e}r]{debenedetti2024agentdojo}
+E.~Debenedetti, J.~Zhang, M.~Balunovi{\'c}, L.~Beurer-Kellner, M.~Fischer, and F.~Tram{\`e}r.
+\newblock {AgentDojo}: A dynamic environment to evaluate prompt injection attacks and defenses for {LLM} agents.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2024.
+\newblock \doi{10.52202/079017-2636}.
+
+\bibitem[Drouin et~al.(2024)Drouin, Gasse, Caccia, Laradji, Del~Verme, Marty, Boisvert, Thakkar, Cappart, Vazquez, Chapados, and Lacoste]{drouin2024workarena}
+A.~Drouin, M.~Gasse, M.~Caccia, I.~H. Laradji, M.~Del~Verme, T.~Marty, L.~Boisvert, M.~Thakkar, Q.~Cappart, D.~Vazquez, N.~Chapados, and A.~Lacoste.
+\newblock Workarena: How capable are web agents at solving common knowledge work tasks?
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2024.
+\newblock \doi{10.48550/arxiv.2403.07718}.
+
+\bibitem[Farquhar et~al.(2024)Farquhar, Kossen, Kuhn, and Gal]{farquhar2024semantic}
+S.~Farquhar, J.~Kossen, L.~Kuhn, and Y.~Gal.
+\newblock Detecting hallucinations in large language models using semantic entropy.
+\newblock \emph{Nature}, 630:\penalty0 625--630, 2024.
+\newblock \doi{10.1038/s41586-024-07421-0}.
+
+\bibitem[Gottweis et~al.(2026)]{gottweis2026coscientist}
+J.~Gottweis et~al.
+\newblock Accelerating scientific discovery with co-scientist.
+\newblock \emph{Nature}, 2026.
+\newblock \doi{10.1038/s41586-026-10644-y}.
+
+\bibitem[Griot et~al.(2025)Griot, Hemptinne, Vanderdonckt, and Yuksel]{griot2025metamedqa}
+M.~Griot, C.~Hemptinne, J.~Vanderdonckt, and D.~Yuksel.
+\newblock Large language models lack essential metacognition for reliable medical reasoning.
+\newblock \emph{Nature Communications}, 16:\penalty0 642, 2025.
+\newblock \doi{10.1038/s41467-024-55628-6}.
+
+\bibitem[Hager et~al.(2024)Hager, Jungmann, Holland, Bhagat, Hubrecht, Knauer, Vielhauer, Makowski, Braren, Kaissis, and Rueckert]{hager2024mimiccdm}
+P.~Hager, F.~Jungmann, R.~Holland, K.~Bhagat, I.~Hubrecht, M.~Knauer, J.~Vielhauer, M.~Makowski, R.~Braren, G.~Kaissis, and D.~Rueckert.
+\newblock Evaluation and mitigation of the limitations of large language models in clinical decision-making.
+\newblock \emph{Nature Medicine}, 30:\penalty0 2613--2622, 2024.
+\newblock \doi{10.1038/s41591-024-03097-1}.
+
+\bibitem[Han et~al.(2026)Han, Wang, Qian, Li, Cao, He, Peng, Shen, Xu, Chen, et~al.]{han2026enterprisearena}
+Y.~Han, Y.~Wang, L.~Qian, H.~Li, Y.~Cao, Y.~He, X.~Peng, N.~Shen, Y.~Xu, Y.~Chen, et~al.
+\newblock Can {LLM} agents be {CFOs}? benchmarking long-horizon resource allocation in an uncertain enterprise environment.
+\newblock \emph{arXiv preprint arXiv:2603.23638}, 2026.
+\newblock \doi{10.48550/arXiv.2603.23638}.
+
+\bibitem[Hu et~al.(2022)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and Chen]{hu2022lora}
+E.~J. Hu, Y.~Shen, P.~Wallis, Z.~Allen-Zhu, Y.~Li, S.~Wang, L.~Wang, and W.~Chen.
+\newblock {LoRA}: Low-rank adaptation of large language models.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2022.
+
+\bibitem[Huang et~al.(2026)]{huang2026biomni}
+K.~Huang et~al.
+\newblock Autonomous biomedical research with an artificial intelligence agent.
+\newblock \emph{Science}, 2026.
+\newblock \doi{10.1126/science.adz4351}.
+
+\bibitem[Jimenez et~al.(2024)Jimenez, Yang, Wettig, Yao, Pei, Press, and Narasimhan]{jimenez2024swebench}
+C.~E. Jimenez, J.~Yang, A.~Wettig, S.~Yao, K.~Pei, O.~Press, and K.~Narasimhan.
+\newblock {SWE-bench}: Can language models resolve real-world {GitHub} issues?
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2024.
+\newblock \doi{10.48550/arxiv.2310.06770}.
+
+\bibitem[Kalai et~al.(2026)]{kalai2026hallucinations}
+A.~T. Kalai et~al.
+\newblock Evaluating large language models for accuracy incentivizes hallucinations.
+\newblock \emph{Nature}, 2026.
+\newblock \doi{10.1038/s41586-026-10549-w}.
+
+\bibitem[Kavathekar et~al.(2025)Kavathekar, Jain, Rathod, Kumaraguru, and Ganu]{kavathekar2025tamas}
+I.~Kavathekar, H.~Jain, A.~Rathod, P.~Kumaraguru, and T.~Ganu.
+\newblock {TAMAS}: Benchmarking adversarial risks in multi-agent {LLM} systems.
+\newblock \emph{arXiv preprint arXiv:2511.05269}, 2025.
+\newblock \doi{10.48550/arXiv.2511.05269}.
+
+\bibitem[Kenny et~al.(2026)]{kenny2026explainable}
+E.~M. Kenny et~al.
+\newblock Explainable deep learning improves human mental models of self-driving cars.
+\newblock \emph{Nature}, 2026.
+\newblock \doi{10.1038/s41586-026-10950-5}.
+
+\bibitem[Kim et~al.(2026)]{kim2026collaboration}
+Y.~Kim et~al.
+\newblock Capable language models can outgrow the benefits of collaboration.
+\newblock \emph{Nature Machine Intelligence}, 2026.
+\newblock \doi{10.1038/s42256-026-01268-y}.
+
+\bibitem[Kong et~al.(2026)]{kong2026semantic}
+W.~Kong et~al.
+\newblock Multi-large language model systems exhibit robust semantic collapse.
+\newblock \emph{Nature Machine Intelligence}, 2026.
+\newblock \doi{10.1038/s42256-026-01345-2}.
+
+\bibitem[Lai et~al.(2024)Lai, Tian, Chen, Yang, Peng, and Jia]{lai2024stepdpo}
+X.~Lai, Z.~Tian, Y.~Chen, S.~Yang, X.~Peng, and J.~Jia.
+\newblock {Step-DPO}: Step-wise preference optimization for long-chain reasoning of {LLMs}.
+\newblock \emph{arXiv preprint arXiv:2406.18629}, 2024.
+
+\bibitem[Li et~al.(2026)Li, Ko, Keramati, Kundu, Tsai, Ferri, Milletari, Liu, Lopez~Pelaez, Wang, et~al.]{li2026thinkingbox}
+Z.~Li, Y.~Ko, A.~Keramati, T.~Kundu, L.-C. Tsai, N.~Ferri, M.~Milletari, J.~Liu, S.~P. Lopez~Pelaez, Y.~Wang, et~al.
+\newblock One success isn't reliability: {Thinkingbox}, a sandbox and benchmark for agents in stateful business workflows.
+\newblock \emph{arXiv preprint arXiv:2608.19741}, 2026.
+\newblock \doi{10.48550/arXiv.2608.19741}.
+
+\bibitem[Liu et~al.(2024)Liu, Yu, Zhang, Xu, Lei, Lai, Gu, Ding, Men, Yang, et~al.]{liu2023agentbench}
+X.~Liu, H.~Yu, H.~Zhang, Y.~Xu, X.~Lei, H.~Lai, Y.~Gu, H.~Ding, K.~Men, K.~Yang, et~al.
+\newblock {AgentBench}: Evaluating {LLMs} as agents.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2024.
+
+\bibitem[Mialon et~al.(2024)Mialon, Fourrier, Swift, Wolf, LeCun, and Scialom]{mialon2024gaia}
+G.~Mialon, C.~Fourrier, C.~Swift, T.~Wolf, Y.~LeCun, and T.~Scialom.
+\newblock {GAIA}: A benchmark for general {AI} assistants.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2024.
+\newblock \doi{10.48550/arxiv.2311.12983}.
+
+\bibitem[{National Institute of Standards and Technology}(2023)]{nist2023rmf}
+{National Institute of Standards and Technology}.
+\newblock Artificial intelligence risk management framework ({AI RMF 1.0}).
+\newblock Technical Report NIST AI 100-1, U.S. Department of Commerce, 2023.
+
+\bibitem[Rafailov et~al.(2023)Rafailov, Sharma, Mitchell, Manning, Ermon, and Finn]{rafailov2023dpo}
+R.~Rafailov, A.~Sharma, E.~Mitchell, C.~D. Manning, S.~Ermon, and C.~Finn.
+\newblock Direct preference optimization: Your language model is secretly a reward model.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2023.
+
+\bibitem[Ross et~al.(2011)Ross, Gordon, and Bagnell]{ross2011dagger}
+S.~Ross, G.~J. Gordon, and J.~A. Bagnell.
+\newblock A reduction of imitation learning and structured prediction to no-regret online learning.
+\newblock In \emph{Proceedings of the 14th International Conference on Artificial Intelligence and Statistics (AISTATS)}, 2011.
+
+\bibitem[Schmidgall et~al.(2026)Schmidgall, Ziaei, Harris, Kim, Reis, Jopling, and Moor]{schmidgall2024agentclinic}
+S.~Schmidgall, R.~Ziaei, C.~Harris, J.~W. Kim, E.~P. Reis, J.~K. Jopling, and M.~Moor.
+\newblock {AgentClinic}: a multimodal benchmark for tool-using clinical {AI} agents.
+\newblock \emph{npj Digital Medicine}, page 499, 2026.
+\newblock \doi{10.1038/s41746-026-02674-7}.
+
+\bibitem[Schroeder et~al.(2026)Schroeder, Cha, Baronchelli, et~al.]{schroeder2026swarms}
+D.~T. Schroeder, M.~Cha, A.~Baronchelli, et~al.
+\newblock How malicious {AI} swarms can threaten democracy.
+\newblock \emph{Science}, 2026.
+\newblock \doi{10.1126/science.adz1697}.
+
+\bibitem[Serapio-Garc{\'\i}a et~al.(2025)Serapio-Garc{\'\i}a, Safdari, Crepy, Sun, Fitz, Romero, Abdulhai, Faust, and Matari{\'c}]{serapiogarcia2025psychometric}
+G.~Serapio-Garc{\'\i}a, M.~Safdari, C.~Crepy, L.~Sun, S.~Fitz, P.~Romero, M.~Abdulhai, A.~Faust, and M.~Matari{\'c}.
+\newblock A psychometric framework for evaluating and shaping personality traits in large language models.
+\newblock \emph{Nature Machine Intelligence}, 2025.
+\newblock \doi{10.1038/s42256-025-01115-6}.
+
+\bibitem[Shao et~al.(2024)Shao, Wang, Zhu, Xu, Song, Bi, Zhang, Zhang, Li, Wu, and Guo]{shao2024deepseekmath}
+Z.~Shao, P.~Wang, Q.~Zhu, R.~Xu, J.~Song, X.~Bi, H.~Zhang, M.~Zhang, Y.~K. Li, Y.~Wu, and D.~Guo.
+\newblock {DeepSeekMath}: Pushing the limits of mathematical reasoning in open language models.
+\newblock \emph{arXiv preprint arXiv:2402.03300}, 2024.
+
+\bibitem[Steyvers et~al.(2025)Steyvers, Tejeda, Kumar, Belem, Karny, Hu, Mayer, and Smyth]{steyvers2025calibration}
+M.~Steyvers, H.~Tejeda, A.~Kumar, C.~Belem, S.~Karny, X.~Hu, L.~W. Mayer, and P.~Smyth.
+\newblock What large language models know and what people think they know.
+\newblock \emph{Nature Machine Intelligence}, 2025.
+\newblock \doi{10.1038/s42256-024-00976-7}.
+
+\bibitem[Trivedi et~al.(2024)Trivedi, Khot, Hartmann, Manku, Dong, Li, Gupta, Sabharwal, and Balasubramanian]{trivedi2024appworld}
+H.~Trivedi, T.~Khot, M.~Hartmann, R.~Manku, V.~Dong, E.~Li, S.~Gupta, A.~Sabharwal, and N.~Balasubramanian.
+\newblock {AppWorld}: A controllable world of apps and people for benchmarking interactive coding agents.
+\newblock In \emph{Association for Computational Linguistics (ACL)}, 2024.
+\newblock \doi{10.18653/v1/2024.acl-long.850}.
+
+\bibitem[Vatanparvar et~al.(2026)Vatanparvar, Joshi, Xenochristou, Hashemi, Kasu, Bansal, Lopez-Martinez, Nema, Ganesan, Kimbrough, et~al.]{vatanparvar2026patientagentbench}
+K.~Vatanparvar, A.~Joshi, M.~Xenochristou, M.~A. Hashemi, P.~Kasu, D.~Bansal, D.~Lopez-Martinez, A.~Nema, R.~Ganesan, W.~Kimbrough, et~al.
+\newblock {PatientAgentBench}: A benchmark framework for evaluating patient-facing health {AI} agents.
+\newblock \emph{arXiv preprint arXiv:2607.25485}, 2026.
+\newblock \doi{10.48550/arXiv.2607.25485}.
+
+\bibitem[Xiao et~al.(2026)Xiao, Wang, Xia, Zhao, and Cao]{xiao2026gec}
+D.~Xiao, Z.~Wang, X.~Xia, B.~Zhao, and Y.~Cao.
+\newblock {LLM} parkinsonism: Executive-control failure, token-inefficient persistence, and an uncertainty-aware global executive control architecture for autonomous language-model agents.
+\newblock \emph{arXiv preprint arXiv:2609.30662}, 2026.
+\newblock \doi{10.48550/arXiv.2609.30662}.
+
+\bibitem[Yang et~al.(2026)Yang, Li, Qiang, Wang, Lou, Li, Cheng, Xu, Lian, Zhang, et~al.]{yang2026finvault}
+Z.~Yang, R.~Li, Q.~Qiang, J.~Wang, F.~Lou, M.~Li, D.~Cheng, R.~Xu, H.~Lian, S.~Zhang, et~al.
+\newblock {FinVault}: Benchmarking financial agent safety in execution-grounded environments.
+\newblock \emph{arXiv preprint arXiv:2601.07853}, 2026.
+\newblock \doi{10.48550/arXiv.2601.07853}.
+
+\bibitem[Yao et~al.(2025)Yao, Shinn, Razavi, and Narasimhan]{yao2024taubench}
+S.~Yao, N.~Shinn, P.~Razavi, and K.~Narasimhan.
+\newblock $\tau$-bench: A benchmark for tool-agent-user interaction in real-world domains.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2025.
+\newblock \doi{10.48550/arXiv.2406.12045}.
+
+\bibitem[Zhan et~al.(2024)Zhan, Liang, Ying, and Kang]{zhan2024injecagent}
+Q.~Zhan, Z.~Liang, Z.~Ying, and D.~Kang.
+\newblock {InjecAgent}: Benchmarking indirect prompt injections in tool-integrated large language model agents.
+\newblock In \emph{Findings of ACL}, 2024.
+\newblock \doi{10.18653/v1/2024.findings-acl.624}.
+
+\bibitem[Zhang et~al.(2026)Zhang, Peng, Jiang, and Zhang]{zhang2026actgov}
+K.~Zhang, Y.~Peng, K.~Jiang, and Y.~Zhang.
+\newblock {ActGov}: Governing {LLM} agent actions via policy-constrained validation.
+\newblock \emph{arXiv preprint arXiv:2609.24446}, 2026.
+\newblock \doi{10.48550/arXiv.2609.24446}.
+
+\bibitem[Zhou et~al.(2024{\natexlab{a}})Zhou, Schellaert, Mart{\'\i}nez-Plumed, Moros-Daval, Ferri, and Hern{\'a}ndez-Orallo]{zhou2024lessreliable}
+L.~Zhou, W.~Schellaert, F.~Mart{\'\i}nez-Plumed, Y.~Moros-Daval, C.~Ferri, and J.~Hern{\'a}ndez-Orallo.
+\newblock Larger and more instructable language models become less reliable.
+\newblock \emph{Nature}, 634:\penalty0 61--68, 2024{\natexlab{a}}.
+\newblock \doi{10.1038/s41586-024-07930-y}.
+
+\bibitem[Zhou et~al.(2024{\natexlab{b}})Zhou, Xu, Zhu, Zhou, Lo, Sridhar, Cheng, Ou, Bisk, Fried, Alon, and Neubig]{zhou2024webarena}
+S.~Zhou, F.~F. Xu, H.~Zhu, X.~Zhou, R.~Lo, A.~Sridhar, X.~Cheng, T.~Ou, Y.~Bisk, D.~Fried, U.~Alon, and G.~Neubig.
+\newblock {WebArena}: A realistic web environment for building autonomous agents.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2024{\natexlab{b}}.
+
+\bibitem[Zhou et~al.(2026)]{zhou2026labsafety}
+Y.~Zhou et~al.
+\newblock Benchmarking large language models on safety risks in scientific laboratories.
+\newblock \emph{Nature Machine Intelligence}, 2026.
+\newblock \doi{10.1038/s42256-025-01152-1}.
+
+\end{thebibliography}

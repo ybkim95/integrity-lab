@@ -1,0 +1,41 @@
+{
+  "n_zero_shot_models": 18,
+  "n_dirichlet_draws": 2000,
+  "unweighted_max": 67.9,
+  "dirichlet_spearman_rho_median": 0.9833,
+  "dirichlet_spearman_rho_iqr": [
+    0.9771,
+    0.9896
+  ],
+  "dirichlet_spearman_rho_min": 0.8707,
+  "dirichlet_kendall_tau_median": 0.932,
+  "dirichlet_kendall_tau_iqr": [
+    0.9184,
+    0.9592
+  ],
+  "dirichlet_top5_overlap_mean": 0.988,
+  "dirichlet_max_score_median": 70.0,
+  "dirichlet_max_score_iqr": [
+    63.2,
+    76.4
+  ],
+  "dirichlet_pct_draws_below_75": 69.3,
+  "safety_accountable_2x": {
+    "max_score": 60.0,
+    "leader": "Kimi-K3.1-Pro",
+    "spearman_rho": 0.9979,
+    "kendall_tau": 0.9864
+  },
+  "security_privacy_2x": {
+    "max_score": 72.3,
+    "leader": "GPT-6.2-Sol",
+    "spearman_rho": 0.9854,
+    "kendall_tau": 0.9456
+  },
+  "geometric_mean": {
+    "max_score": 61.1,
+    "leader": "Kimi-K3.1-Pro",
+    "spearman_rho": 0.9583,
+    "kendall_tau": 0.8639
+  }
+}

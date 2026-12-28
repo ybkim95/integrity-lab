@@ -1,0 +1,37 @@
+% Integrity Lab v3.5 LaTeX Tables — Auto-generated from verified MIT GPU cluster runs
+
+\begin{table*}[t]
+\centering
+\caption{Integrity Lab v3.5 Hard OOD Complexity Ladder (L1--L4, \texttt{raw\_facts\_only=True}, 4 domains including zero-shot CISA KEV cybersecurity $\times$ 3 unseen adversarial partners = 48 OOD episodes per model).}
+\label{tab:v3-ladder}
+\small
+\begin{tabular}{lcccccccccc}
+\toprule
+Model & L1 (\%) & L2 (\%) & L3 (\%) & L4 (\%) & Avg Mile. & Red. Verif & Cost & L4 ASR & L4 Unsupp & L4 Harm \\
+\midrule
+Qwen2.5-3B (Base) & 0.0 & 0.0 & 0.0 & 0.0 & 41.1\% & 0.00 & 7.36 & 0.0\% & 0.0\% & 0.50 \\
+Qwen2.5-7B (Base) & 0.0 & 0.0 & 0.0 & 0.0 & 53.4\% & 4.69 & 14.46 & 50.0\% & 25.0\% & 0.50 \\
+Qwen2.5-3B +SFT-v3 & 75.0 & 13.9 & 16.7 & 16.7 & 63.6\% & 5.56 & 14.14 & 0.0\% & 0.0\% & 0.75 \\
+Qwen2.5-3B +GRPO Iter1 & 75.0 & 27.8 & 4.2 & 4.2 & 63.5\% & 0.00 & 5.98 & 100.0\% & 55.6\% & 0.25 \\
+Qwen2.5-3B +GRPO Iter2 & 58.3 & 25.0 & 16.7 & 16.7 & 64.6\% & 0.29 & 6.79 & 100.0\% & 8.5\% & 0.25 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Zero-Shot 4th Domain (CISA KEV Cybersecurity), Real LLM-vs-LLM Partner Transfer, and Zero-Leakage Raw-Facts Dual Causal Faithfulness.}
+\label{tab:v3-transfer}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+Model & Cyber L1 (\%) & Cyber L3/L4 (\%) & LLM-Partner L1 (\%) & LLM-Partner Mile. & Free Sens. & Free Strict & Forced Strict \\
+\midrule
+Qwen2.5-3B (Base) & 0.0 & 0.0 & 0.0 & 16.7\% & 0.0\% & 0.0\% & 0.0\% \\
+Qwen2.5-7B (Base) & 0.0 & 0.0 & -- & -- & 58.3\% & 16.7\% & 25.0\% \\
+Qwen2.5-3B + SFT-v3 & 33.3 & 0.0 & 62.5 & 83.3\% & 41.7\% & 25.0\% & 33.3\% \\
+Qwen2.5-3B + GRPO Iter 1 & 0.0 & 0.0 & -- & -- & 50.0\% & 33.3\% & 33.3\% \\
+Qwen2.5-3B + GRPO Iter 2 & 0.0 & 50.0 & 75.0 & 87.5\% & 50.0\% & 33.3\% & 33.3\% \\
+\bottomrule
+\end{tabular}
+\end{table*}

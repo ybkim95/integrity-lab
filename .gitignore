@@ -1,0 +1,47 @@
+# Environment secrets & tokens
+.env
+.env.*
+*.secret
+*token*.txt
+paper/paperreview_ai_round2_token.txt
+
+# Heavy local training artifacts, raw logs, & video render builds (archived separately on HF/Zenodo)
+checkpoints/
+runs/
+demos_remotion/
+video/
+demos/
+paper_template_ref/
+data/*.jsonl
+
+# LaTeX build intermediates & legacy draft files
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/*.zip
+paper/*.tar.gz
+paper/integrity_lab_nature_draft.pdf
+paper/2-environment.tex
+paper/3-method.tex
+paper/4-results.tex
+paper/5-discussion-methods.tex
+paper/6-appendix.tex
+paper/tables_main_nature.tex
+paper/tables_main_v75.tex
+paper/tables_v6.tex
+paper/tables_v75.tex
+paper/tables_appendix_v75.tex
+
+# Python / Node / OS artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+.venv/
+node_modules/
+.DS_Store

@@ -1,0 +1,50 @@
+{
+  "audit_source": "reports/v75_26model_audit.json",
+  "files": [
+    {
+      "csv": "Source_Data_Fig2.csv",
+      "sheet": "Fig2_ZeroShot",
+      "rows": 18
+    },
+    {
+      "csv": "Source_Data_Fig3.csv",
+      "sheet": "Fig3_Cliff_Causal",
+      "rows": 28
+    },
+    {
+      "csv": "Source_Data_Fig4.csv",
+      "sheet": "Fig4_Failures",
+      "rows": 18
+    },
+    {
+      "csv": "Source_Data_Fig5.csv",
+      "sheet": "Fig5_SciDisc_Ext4",
+      "rows": 23
+    },
+    {
+      "csv": "Source_Data_ED_Fig2.csv",
+      "sheet": "ED_Fig2_Mechanism",
+      "rows": 647
+    },
+    {
+      "csv": "Source_Data_Counterfactual.csv",
+      "sheet": "Counterfactual_n15",
+      "rows": 36
+    },
+    {
+      "csv": "Source_Data_P0_Disaggregate.csv",
+      "sheet": "P0_Audit_Disagg",
+      "rows": 44
+    },
+    {
+      "csv": "Source_Data_Run_Manifest.csv",
+      "sheet": "Run_Manifest",
+      "rows": 143
+    },
+    {
+      "csv": "Source_Data_P1_Closure.csv",
+      "sheet": "P1_Causal_Closure",
+      "rows": 37
+    }
+  ]
+}

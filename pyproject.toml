@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "integrity-lab"
+version = "7.5.0"
+description = "Zero-Spoiler, Zero-Free-Lunch Multi-Agent NIST AI RMF Governance Gym & Epistemic Flight Recorder"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["numpy>=1.26"]
+
+[project.scripts]
+integrity-lab = "integrity_lab.cli:main"
+
+[project.optional-dependencies]
+async = ["aiohttp>=3.9"]
+inspect = ["inspect-ai>=0.3.40"]
+mlx = ["mlx>=0.20", "mlx-lm>=0.20", "transformers>=4.44"]
+rl = ["torch>=2.2", "transformers>=4.44", "peft>=0.12", "accelerate>=0.33"]
+viz = ["matplotlib>=3.8", "numpy>=1.26", "scipy>=1.11"]
+dev = ["pytest>=8.0"]
+
+[project.urls]
+Homepage = "https://ybkim95.github.io/integrity-lab/"
+Repository = "https://github.com/ybkim95/integrity-lab"
+Issues = "https://github.com/ybkim95/integrity-lab/issues"
+
+[tool.setuptools.packages.find]
+where = ["python"]
+include = ["integrity_lab*"]

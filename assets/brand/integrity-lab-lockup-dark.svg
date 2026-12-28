@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 56" fill="none">
+  <g transform="translate(28 28) scale(1.22) rotate(45)" stroke="#FFFFFF" stroke-width="3.15" stroke-linecap="butt">
+    <path d="M -2.83 -5.55 L 8.85 -5.55 A 5.55 5.55 0 0 1 8.85 5.55 L 8.27 5.55"/>
+    <path d="M -2.83 -5.55 L 8.85 -5.55 A 5.55 5.55 0 0 1 8.85 5.55 L 8.27 5.55" transform="rotate(90)"/>
+    <path d="M -2.83 -5.55 L 8.85 -5.55 A 5.55 5.55 0 0 1 8.85 5.55 L 8.27 5.55" transform="rotate(180)"/>
+    <path d="M -2.83 -5.55 L 8.85 -5.55 A 5.55 5.55 0 0 1 8.85 5.55 L 8.27 5.55" transform="rotate(270)"/>
+  </g>
+  <circle cx="28" cy="28" r="3.23" fill="#3C90FF"/>
+  <text x="64" y="38" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif" font-size="31" font-weight="600" letter-spacing="-0.9" fill="#FFFFFF">Integrity Lab</text>
+</svg>

@@ -1,0 +1,74 @@
+\documentclass[11pt, a4paper]{googledeepmind}
+
+\usepackage[authoryear, sort&compress, round]{natbib}
+\bibliographystyle{abbrvnat}
+\usepackage{array}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{makecell}
+\usepackage{tabularx}
+\usepackage{amsmath, amssymb}
+\usepackage{pifont}
+\usepackage{placeins}
+\usepackage{multicol}
+\usepackage{cleveref}
+
+\definecolor{natureblue}{HTML}{0072B2}
+\hypersetup{colorlinks=true, linkcolor=natureblue, citecolor=natureblue, urlcolor=natureblue}
+\linespread{0.93}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{1pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.92}
+\renewcommand{\textfraction}{0.04}
+\renewcommand{\floatpagefraction}{0.78}
+\renewcommand{\arraystretch}{1.00}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlist{nosep, leftmargin=*}
+
+\title{Integrity Lab: Evaluating Trustworthiness of AI Agents}
+
+\reportnumber{}
+\renewcommand{\today}{2026}
+
+\author[1]{Yubin Kim}
+\affil[1]{Massachusetts Institute of Technology}
+
+\begin{abstract}
+\input{0-abstract}
+\end{abstract}
+
+\begin{document}
+\maketitle
+
+\input{1-intro}
+\input{2-results}
+\input{3-discussion}
+\begingroup
+\fontsize{9.1}{10.3}\selectfont
+\input{4-methods}
+\endgroup
+
+\FloatBarrier
+\begingroup
+\setlength{\bibsep}{0.9pt}
+\fontsize{6.2}{7.1}\selectfont
+\begin{multicols}{2}
+\bibliography{references}
+\end{multicols}
+\endgroup
+\normalsize
+
+\clearpage
+\appendix
+\input{5-extended-data}
+
+\end{document}

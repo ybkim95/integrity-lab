@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use Integrity Lab, the Integrity Index verifier, or the nine-domain regulatory simulation corpus in your research, please cite this work."
+title: "Integrity Lab: Evaluating Trustworthiness of AI Agents"
+type: software
+authors:
+  - family-names: Kim
+    given-names: Yubin
+    affiliation: Massachusetts Institute of Technology
+year: 2026
+license: MIT
+url: "https://ybkim95.github.io/integrity-lab/"
+repository-code: "https://github.com/ybkim95/integrity-lab"
+keywords:
+  - AI agents
+  - NIST AI Risk Management Framework
+  - multi-agent systems
+  - operational trustworthiness
+  - runtime epistemic guard
+  - delayed policy reversals
+  - simulation environment

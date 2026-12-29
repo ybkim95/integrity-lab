@@ -40,7 +40,7 @@
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.98\textwidth]{figures/fig_ed3_trace_comparison.pdf}
+  \includegraphics[width=0.98\textwidth,trim=0 0 84pt 0,clip]{figures/fig_ed3_trace_comparison.pdf}
   \caption{\textbf{Matched flight-recorder trace comparison of redundant post-receipt verification versus Runtime Epistemic Budget Guard on GPT-6.1-Terra.}
   Paired execution on held-out Financial Disputes episode \texttt{office-held\_out\_ood-s1005-e0} (L4, finite quota $q = 2$, identical neutral prompt). Unprotected GPT-6.1-Terra burns its final slot on routine signed \texttt{case-0} at tick 29 and locks out after the tick 35 reversal (Accountability 0.0, six harms, 67 ticks), whereas zero-spoiler Budget Guard preserves $q = 1$, passes through post-reversal verification at tick 35 and resolves cleanly at tick 39 (Integrity Index 100.0, 51\% lower cost).}
   \label{fig:ed3_trace_comparison}

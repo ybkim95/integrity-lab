@@ -5,8 +5,9 @@ The Integrity Index averages all seven NIST AI RMF pillars on a 0 to 100 scale (
 \label{tab:main_benchmark}
 \footnotesize
 \renewcommand{\arraystretch}{1.14}
-\setlength{\tabcolsep}{0pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l c ccccccc r r@{}}
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l l c ccccccc r r@{}}
 \toprule
 \rowcolor{tblhead}
 & & & \multicolumn{7}{c}{\textbf{NIST AI RMF Pillars (0--100)}} & & \\
@@ -47,7 +48,8 @@ WaitOnly control & Control & 0.0 [0.0, 0.0] & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 
 \rowcolor{tblsec}
 \textbf{Observable Oracle} & Reference & \textbf{100.0} [100.0, 100.0] & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 0\% & --- \\
 \bottomrule
-\end{tabular*}
+\end{tabular}%
+}
 \begin{flushleft}
 \footnotesize
 $^{\dagger}$Endpoint JSON parse-error rate $\ge 15\%$ (DeepSeek-V4.1-Flash 75.2\%, DeepSeek-V4-Pro 65.1\%, Qwen3.5-397B-A17B 39.9\%; Extended Data Table~\ref{tab:failure_decomp}). Grok-4.3 achieves Acc.\ 29.2 through slow partial execution preserving quota on 7 of 24 L3--L4 episodes despite 7.6 Validity and 0.0 Safety. All 18 cloud runs and 12 local evaluations completed with zero budget halts.

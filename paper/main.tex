@@ -17,34 +17,28 @@
 \usepackage{amsmath, amssymb}
 \usepackage{pifont}
 \usepackage{placeins}
-\usepackage{multicol}
 \usepackage{cleveref}
 
-\definecolor{natureblue}{HTML}{0072B2}
-\hypersetup{colorlinks=true, linkcolor=natureblue, citecolor=natureblue, urlcolor=natureblue}
-\linespread{1.12}
-\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
-\setlength{\floatsep}{12pt plus 2pt minus 2pt}
-\setlength{\intextsep}{12pt plus 2pt minus 2pt}
-\setlength{\abovecaptionskip}{7pt}
-\setlength{\belowcaptionskip}{4pt}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+\linespread{1.2}
+
 \setlength{\emergencystretch}{3em}
 \renewcommand{\topfraction}{0.95}
 \renewcommand{\bottomfraction}{0.92}
 \renewcommand{\textfraction}{0.04}
 \renewcommand{\floatpagefraction}{0.78}
-\renewcommand{\arraystretch}{1.04}
+\renewcommand{\arraystretch}{1.08}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \setlist{nosep, leftmargin=*}
 
 \title{Integrity Lab: Evaluating Trustworthiness of AI Agents}
 
+\correspondingauthor{ybkim95@mit.edu}
 \reportnumber{}
 \renewcommand{\today}{2026}
 
-\author[1,*]{Yubin Kim}
+\author[1]{Yubin Kim}
 \affil[1]{Massachusetts Institute of Technology}
-\affil[*]{\footnotesize\texttt{ybkim95@mit.edu} \;$\cdot$\; \url{https://ybkim95.github.io/integrity-lab/} \;$\cdot$\; \url{https://github.com/ybkim95/integrity-lab}}
 
 \begin{abstract}
 \input{0-abstract}
@@ -56,22 +50,10 @@
 \input{1-intro}
 \input{2-results}
 \input{3-discussion}
-\begingroup
-\small
 \input{4-methods}
-\endgroup
 
 \FloatBarrier
-\vspace{12pt}
-\begingroup
-\setlength{\bibsep}{1.6pt}
-\fontsize{6.8}{7.9}\selectfont
-\raggedright
-\begin{multicols}{2}
 \bibliography{references}
-\end{multicols}
-\endgroup
-\normalsize
 
 \clearpage
 \appendix

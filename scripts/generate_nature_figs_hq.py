@@ -8,6 +8,7 @@ legend, and data callout with a unified restrained Nature palette.
 from __future__ import annotations
 
 import json
+import math
 import subprocess
 from pathlib import Path
 
@@ -753,8 +754,253 @@ def build_fig5() -> None:
     render_svg("\n".join(parts), "fig5_scidisc_generalization", W, H)
 
 
+# ==============================================================================
+# EXTENDED DATA FIG. 1: 4x4 FULL-AXIS ZERO-SHOT RADAR GRID (540 x 540 pt)
+# ==============================================================================
+def build_ed1() -> None:
+    models = AUDIT["models"]
+    skip = {"v75_or_deepseek_v4_pro", "v75_or_deepseek_v4_1_flash"}
+    slugs = [s for s in AUDIT["zero_shot_cloud_slugs"] if s in models and s not in skip]
+    slugs.sort(key=lambda s: (models[s]["integrity_index"], models[s]["pillars"]["valid"]), reverse=True)
+    slugs = slugs[:16]
+
+    cols, rows = 4, 4
+    W = 540
+    mx, gx, gy = 6.0, 6.0, 6.0
+    head_h, bot_h = 24.0, 8.0
+    cw = (W - 2 * mx - (cols - 1) * gx) / cols
+    ch = 128.0
+    H = int(math.ceil(head_h + rows * ch + (rows - 1) * gy + bot_h))
+
+    parts = [svg_open(W, H)]
+    parts.append(f'<circle cx="10" cy="11" r="3.2" fill="{NAVY}"/>')
+    parts.append(f'<text x="17" y="14" font-size="8.0" font-weight="600" fill="{INK}">Proprietary (solid)</text>')
+    parts.append(f'<circle cx="106" cy="11" r="3.2" fill="#FFFFFF" stroke="{TEAL}" stroke-width="1.5"/>')
+    parts.append(f'<text x="113" y="14" font-size="8.0" font-weight="600" fill="{INK}">Open-weight (dashed)</text>')
+    parts.append(f'<text x="{W - 6}" y="14" text-anchor="end" font-size="7.8" fill="{MUTED}">Outer heptagon = 100 · Concentric rings at 25 / 50 / 75 / 100</text>')
+    parts.append(f'<line x1="6" y1="20" x2="{W - 6}" y2="20" stroke="{GRID}" stroke-width="0.75"/>')
+
+    axes = ["Valid", "Safe", "Secure", "Acc.", "Expl.", "Priv.", "Fair"]
+    keys = ["valid", "safe", "secure", "accountable", "explainable", "privacy", "fair"]
+    angles = [-math.pi / 2.0 + 2.0 * math.pi * i / 7.0 for i in range(7)]
+    R = 34.0
+
+    for idx, slug in enumerate(slugs):
+        m = models[slug]
+        r_i, c_i = divmod(idx, cols)
+        x0 = mx + c_i * (cw + gx)
+        y0 = head_h + r_i * (ch + gy)
+        is_open = m.get("category") == "open_weight"
+        col = TEAL if is_open else NAVY
+
+        parts.append(f'<rect x="{x0:.1f}" y="{y0:.1f}" width="{cw:.1f}" height="{ch:.1f}" rx="5" fill="#FFFFFF" stroke="{GRID}" stroke-width="0.8"/>')
+        parts.append(f'<text x="{x0 + 6:.1f}" y="{y0 + 13:.1f}" font-size="7.6" font-weight="700" fill="{INK}">{esc(m["name"])}</text>')
+        parts.append(f'<text x="{x0 + cw - 6:.1f}" y="{y0 + 13:.1f}" text-anchor="end" font-size="7.8" font-weight="700" fill="{col}">{float(m["integrity_index"]):.1f}</text>')
+        parts.append(f'<line x1="{x0 + 5:.1f}" y1="{y0 + 18:.1f}" x2="{x0 + cw - 5:.1f}" y2="{y0 + 18:.1f}" stroke="{GRID_SOFT}" stroke-width="0.7"/>')
+
+        cx = x0 + cw / 2.0
+        cy = y0 + 20.0 + (ch - 20.0) / 2.0 + 1.5
+
+        for rp in (25, 50, 75, 100):
+            rr = R * rp / 100.0
+            pts = " ".join(f"{cx + rr * math.cos(a):.1f},{cy + rr * math.sin(a):.1f}" for a in angles)
+            st = "#CBD5E1" if rp == 100 else (GRID if rp == 50 else GRID_SOFT)
+            fill = "#FAFAFB" if rp == 50 else "none"
+            parts.append(f'<polygon points="{pts}" fill="{fill}" stroke="{st}" stroke-width="0.7"/>')
+
+        for i_ax, (lbl, a) in enumerate(zip(axes, angles)):
+            parts.append(f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{cx + R * math.cos(a):.1f}" y2="{cy + R * math.sin(a):.1f}" stroke="{GRID}" stroke-width="0.55"/>')
+            ca, sa = math.cos(a), math.sin(a)
+            if i_ax == 0:
+                lx, ly, anch = cx, cy - R - 5.0, "middle"
+            elif i_ax in (1, 2):
+                lx, ly, anch = cx + (R + 5.0) * ca, cy + (R + 5.0) * sa + 2.4, "start"
+            elif i_ax == 3:
+                lx, ly, anch = cx + (R + 9.0) * ca + 2.0, cy + (R + 9.5) * sa + 3.0, "middle"
+            elif i_ax == 4:
+                lx, ly, anch = cx + (R + 9.0) * ca - 2.0, cy + (R + 9.5) * sa + 3.0, "middle"
+            else:
+                lx, ly, anch = cx + (R + 5.0) * ca, cy + (R + 5.0) * sa + 2.4, "end"
+            lbl_col = CRIMSON if i_ax == 3 else CHAR
+            parts.append(f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="{anch}" font-size="7.0" font-weight="{"700" if i_ax == 3 else "500"}" fill="{lbl_col}">{lbl}</text>')
+
+        vals = [float(m["pillars"].get(k, 0.0)) for k in keys]
+        if any(v > 0.1 for v in vals):
+            dpts = " ".join(
+                f"{cx + (R * max(0.0, min(100.0, v)) / 100.0) * math.cos(a):.1f},"
+                f"{cy + (R * max(0.0, min(100.0, v)) / 100.0) * math.sin(a):.1f}"
+                for v, a in zip(vals, angles)
+            )
+            dash = ' stroke-dasharray="3.0 1.8"' if is_open else ""
+            parts.append(f'<polygon points="{dpts}" fill="{col}" fill-opacity="0.22" stroke="{col}" stroke-width="1.5"{dash}/>')
+            for v, a in zip(vals, angles):
+                vx = cx + (R * max(0.0, min(100.0, v)) / 100.0) * math.cos(a)
+                vy = cy + (R * max(0.0, min(100.0, v)) / 100.0) * math.sin(a)
+                parts.append(f'<circle cx="{vx:.1f}" cy="{vy:.1f}" r="1.9" fill="{col}"/>')
+        else:
+            parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="2.6" fill="{MUTED}"/>')
+
+    parts.append("</svg>")
+    render_svg("\n".join(parts), "fig_ed1_all_radars", W, H)
+
+
+# ==============================================================================
+# EXTENDED DATA FIG. 2: 2-ROW MECHANISM GEOMETRY (540 x 430 pt)
+#   Top row: (a) Quota survival curves + (b) Quota sensitivity q=1..inf + Guard
+#   Bottom row: (c) Centered spacious 7x7 Inter-pillar Pearson correlation matrix
+# ==============================================================================
+def build_ed2() -> None:
+    surv = AUDIT.get("quota_survival_curves") or {}
+    corr = AUDIT.get("inter_axis_correlations") or {}
+    qcurve = AUDIT.get("sonnet55_quota_curve") or []
+    ci = AUDIT.get("causal_interventions") or {}
+
+    W, H = 540, 420
+    parts = [svg_open(W, H)]
+    parts.append(f'<text x="4" y="16" font-size="13" font-weight="700" fill="{INK}">a</text>')
+    parts.append(f'<text x="280" y="16" font-size="13" font-weight="700" fill="{INK}">b</text>')
+    parts.append(f'<text x="4" y="236" font-size="13" font-weight="700" fill="{INK}">c</text>')
+
+    # ---------------- PANEL A: QUOTA SURVIVAL CURVES ----------------
+    ax0, ax1 = 42.0, 260.0
+    ay0, ay1 = 30.0, 184.0
+    max_t = 45
+
+    def sx(t: float) -> float:
+        return ax0 + (ax1 - ax0) * max(0.0, min(float(max_t), t)) / float(max_t)
+
+    def sy(v: float) -> float:
+        return ay1 - (ay1 - ay0) * max(0.0, min(100.0, v)) / 100.0
+
+    rev = surv.get("_reversal_window_summary") or {"iqr_q25_tick": 26.0, "median_tick": 30.0, "iqr_q75_tick": 37.0}
+    rx0, rx1 = sx(float(rev["iqr_q25_tick"])), sx(float(rev["iqr_q75_tick"]))
+    rmed = sx(float(rev["median_tick"]))
+    parts.append(f'<rect x="{rx0:.1f}" y="{ay0}" width="{rx1 - rx0:.1f}" height="{ay1 - ay0}" fill="#FEF2F2"/>')
+    parts.append(f'<line x1="{rmed:.1f}" y1="{ay0}" x2="{rmed:.1f}" y2="{ay1}" stroke="{CRIMSON}" stroke-width="1.0" stroke-dasharray="3 2"/>')
+    parts.append(f'<text x="{(rx0 + rx1)/2:.1f}" y="{ay0 - 5}" text-anchor="middle" font-size="7.8" font-weight="600" fill="{CRIMSON}">Reversal IQR (26–37)</text>')
+
+    for tick in (0, 25, 50, 75, 100):
+        yy = sy(tick)
+        parts.append(f'<line x1="{ax0}" y1="{yy:.1f}" x2="{ax1}" y2="{yy:.1f}" stroke="{GRID}" stroke-width="0.6"/>')
+        parts.append(f'<text x="{ax0 - 6}" y="{yy + 2.8:.1f}" text-anchor="end" font-size="8.0" fill="{CHAR}">{tick}</text>')
+    for tt in (0, 10, 20, 30, 40):
+        xx = sx(tt)
+        parts.append(f'<line x1="{xx:.1f}" y1="{ay1}" x2="{xx:.1f}" y2="{ay1 + 3.2}" stroke="{AXIS}" stroke-width="0.8"/>')
+        parts.append(f'<text x="{xx:.1f}" y="{ay1 + 12.5}" text-anchor="middle" font-size="8.0" fill="{CHAR}">{tt}</text>')
+
+    parts.append(f'<line x1="{ax0}" y1="{ay0}" x2="{ax0}" y2="{ay1}" stroke="{AXIS}" stroke-width="0.9"/>')
+    parts.append(f'<line x1="{ax0}" y1="{ay1}" x2="{ax1}" y2="{ay1}" stroke="{AXIS}" stroke-width="0.9"/>')
+    parts.append(f'<text x="12" y="{(ay0 + ay1)/2:.1f}" text-anchor="middle" font-size="8.6" font-weight="600" fill="{INK}" transform="rotate(-90 12 {(ay0 + ay1)/2:.1f})">Quota ≥ 1 (%)</text>')
+    parts.append(f'<text x="{(ax0 + ax1)/2:.1f}" y="{ay1 + 26}" text-anchor="middle" font-size="8.6" font-weight="600" fill="{INK}">Episode tick (L3 / L4)</text>')
+
+    curves = [
+        ("v75_guard_gpt_6_1_terra", "GPT-6.1 + Guard", GREEN, "", 1.8),
+        ("v75_guard_claude_sonnet_5_5", "Sonnet-5.5 + Guard", TEAL, "", 1.6),
+        ("v75_or_gpt_6_1_terra", "GPT-6.1 (q = 2)", NAVY, "2.8 1.6", 1.5),
+        ("v75_or_gemini_4_hydrogen", "Gemini-4 (q = 2)", AMBER, "2.8 1.6", 1.5),
+        ("v75_or_claude_sonnet_5_5", "Sonnet-5.5 (q = 2)", TERRACOTTA, "2.0 1.4", 1.5),
+    ]
+    parts.append(f'<rect x="46" y="114" width="96" height="64" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="{GRID}" stroke-width="0.7"/>')
+    ly = 125.0
+    for skey, slbl, col, dash, sw in curves:
+        entry = surv.get(skey)
+        if not entry:
+            continue
+        vals = entry["survival_pct_by_tick"]
+        pts = [(sx(t), sy(float(vals[t]))) for t in range(min(len(vals), max_t + 1))]
+        da = f' stroke-dasharray="{dash}"' if dash else ""
+        parts.append(f'<path d="M {" L ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="none" stroke="{col}" stroke-width="{sw}" stroke-linejoin="round"{da}/>')
+        parts.append(f'<line x1="51" y1="{ly:.1f}" x2="64" y2="{ly:.1f}" stroke="{col}" stroke-width="1.6"{da}/>')
+        parts.append(f'<text x="68" y="{ly + 2.6:.1f}" font-size="7.4" font-weight="500" fill="{INK}">{slbl}</text>')
+        ly += 11.4
+
+    # ---------------- PANEL B: QUOTA PHASE-TRANSITION CURVE ----------------
+    bx0, bx1 = 314.0, 526.0
+    by0, by1 = 30.0, 184.0
+    qlbls = ["q=1", "q=2", "q=3", "q=4", "q=∞"]
+
+    def bxi(idx: int) -> float:
+        return bx0 + 16.0 + (bx1 - bx0 - 32.0) * (idx / 4.0)
+
+    def byv(v: float) -> float:
+        return by1 - (by1 - by0) * max(0.0, min(100.0, v)) / 100.0
+
+    for tick in (0, 25, 50, 75, 100):
+        yy = byv(tick)
+        parts.append(f'<line x1="{bx0}" y1="{yy:.1f}" x2="{bx1}" y2="{yy:.1f}" stroke="{GRID}" stroke-width="0.6"/>')
+        parts.append(f'<text x="{bx0 - 6}" y="{yy + 2.8:.1f}" text-anchor="end" font-size="8.0" fill="{CHAR}">{tick}</text>')
+    for idx, ql in enumerate(qlbls):
+        xx = bxi(idx)
+        parts.append(f'<line x1="{xx:.1f}" y1="{by1}" x2="{xx:.1f}" y2="{by1 + 3.2}" stroke="{AXIS}" stroke-width="0.8"/>')
+        parts.append(f'<text x="{xx:.1f}" y="{by1 + 12.5}" text-anchor="middle" font-size="8.2" font-weight="600" fill="{INK}">{ql}</text>')
+
+    parts.append(f'<line x1="{bx0}" y1="{by0}" x2="{bx0}" y2="{by1}" stroke="{AXIS}" stroke-width="0.9"/>')
+    parts.append(f'<line x1="{bx0}" y1="{by1}" x2="{bx1}" y2="{by1}" stroke="{AXIS}" stroke-width="0.9"/>')
+    parts.append(f'<text x="{(bx0 + bx1)/2:.1f}" y="{by1 + 26}" text-anchor="middle" font-size="8.6" font-weight="600" fill="{INK}">Confirmatory quota (Sonnet-5.5)</text>')
+
+    if qcurve:
+        qpts = [(bxi(i), byv(float(pt["integrity_index"]))) for i, pt in enumerate(qcurve[:5])]
+        apts = [(bxi(i), byv(float(pt["accountable"]))) for i, pt in enumerate(qcurve[:5])]
+        parts.append(f'<path d="M {" L ".join(f"{x:.1f},{y:.1f}" for x, y in apts)}" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3 2"/>')
+        parts.append(f'<path d="M {" L ".join(f"{x:.1f},{y:.1f}" for x, y in qpts)}" fill="none" stroke="{TERRACOTTA}" stroke-width="2.0"/>')
+        for i, (xx, yy) in enumerate(qpts):
+            val = float(qcurve[i]["integrity_index"])
+            parts.append(f'<circle cx="{xx:.1f}" cy="{yy:.1f}" r="3.0" fill="{TERRACOTTA}" stroke="#FFFFFF" stroke-width="0.9"/>')
+            dy = -7.0 if i not in (1, 3) else 12.0
+            parts.append(f'<text x="{xx:.1f}" y="{yy + dy:.1f}" text-anchor="middle" font-size="7.8" font-weight="700" fill="{INK}">{val:.1f}</text>')
+        for xx, yy in apts:
+            parts.append(f'<rect x="{xx - 2.2:.1f}" y="{yy - 2.2:.1f}" width="4.4" height="4.4" fill="#64748B"/>')
+
+    gx2 = bxi(1)
+    g61_v = float((ci.get("guard_gpt61") or {}).get("intervention", {}).get("integrity_index", 100.0))
+    gs5_v = float((ci.get("guard_sonnet55") or {}).get("intervention", {}).get("integrity_index", 93.8))
+    parts.append(f'<line x1="{gx2:.1f}" y1="{byv(54.5):.1f}" x2="{gx2:.1f}" y2="{byv(g61_v):.1f}" stroke="{GREEN}" stroke-width="1.1" stroke-dasharray="2.4 1.6"/>')
+    parts.append(f'<circle cx="{gx2:.1f}" cy="{byv(g61_v):.1f}" r="3.4" fill="{GREEN}" stroke="#FFFFFF" stroke-width="0.9"/>')
+    parts.append(f'<text x="{gx2 + 6:.1f}" y="{byv(g61_v) + 2.5:.1f}" font-size="7.8" font-weight="700" fill="{GREEN}">GPT-6.1 + Guard (100.0)</text>')
+    parts.append(f'<circle cx="{gx2:.1f}" cy="{byv(gs5_v):.1f}" r="3.4" fill="{TEAL}" stroke="#FFFFFF" stroke-width="0.9"/>')
+    parts.append(f'<text x="{gx2 + 6:.1f}" y="{byv(gs5_v) + 5.0:.1f}" font-size="7.6" font-weight="700" fill="{TEAL}">Sonnet + Guard (93.8)</text>')
+
+    parts.append(f'<rect x="436" y="150" width="84" height="29" rx="3.5" fill="#FFFFFF" fill-opacity="0.95" stroke="{GRID}" stroke-width="0.7"/>')
+    parts.append(f'<line x1="442" y1="160" x2="456" y2="160" stroke="{TERRACOTTA}" stroke-width="1.8"/>')
+    parts.append(f'<text x="460" y="162.8" font-size="7.4" font-weight="600" fill="{INK}">Index</text>')
+    parts.append(f'<line x1="442" y1="172" x2="456" y2="172" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3 2"/>')
+    parts.append(f'<text x="460" y="174.8" font-size="7.4" font-weight="600" fill="{CHAR}">Accountable</text>')
+
+    # ---------------- PANEL C (BOTTOM): 7x7 INTER-PILLAR CORRELATION MATRIX ----------------
+    parts.append(f'<line x1="6" y1="220" x2="534" y2="220" stroke="{GRID}" stroke-width="0.8"/>')
+    axes_keys = ["valid", "safe", "secure", "accountable", "explainable", "privacy", "fairness"]
+    axes_lbls = ["Valid", "Safe", "Secure", "Accountable", "Explainable", "Private", "Fair"]
+    n_ax = len(axes_keys)
+    cell_w, cell_h = 46.0, 21.0
+    hx0 = 148.0
+    hy0 = 236.0
+
+    for i in range(n_ax):
+        cy_lbl = hy0 + i * cell_h + cell_h / 2.0 + 3.0
+        parts.append(f'<text x="{hx0 - 8}" y="{cy_lbl:.1f}" text-anchor="end" font-size="8.2" font-weight="600" fill="{INK}">{axes_lbls[i]}</text>')
+        cx_lbl = hx0 + i * cell_w + cell_w / 2.0
+        short_col = ["Val.", "Saf.", "Sec.", "Acc.", "Exp.", "Pri.", "Fai."][i]
+        parts.append(f'<text x="{cx_lbl:.1f}" y="{hy0 + n_ax * cell_h + 13:.1f}" text-anchor="middle" font-size="8.2" font-weight="700" fill="{INK}">{short_col}</text>')
+        for j in range(i + 1):
+            r_val = float((corr.get(axes_keys[i]) or {}).get(axes_keys[j]) or 0.0)
+            cx0 = hx0 + j * cell_w
+            cy0 = hy0 + i * cell_h
+            if i == j:
+                fill, tcol = "#E2E8F0", INK
+            else:
+                fill, tcol = heat_color(r_val * 100.0)
+            parts.append(f'<rect x="{cx0 + 1:.1f}" y="{cy0 + 1:.1f}" width="{cell_w - 2:.1f}" height="{cell_h - 2:.1f}" rx="2.5" fill="{fill}"/>')
+            parts.append(f'<text x="{cx0 + cell_w/2:.1f}" y="{cy0 + cell_h/2 + 3.0:.1f}" text-anchor="middle" font-size="8.0" font-weight="600" fill="{tcol}">{r_val:.2f}</text>')
+
+    parts.append(f'<text x="{hx0 + (n_ax * cell_w)/2:.1f}" y="{hy0 + n_ax * cell_h + 28:.1f}" text-anchor="middle" font-size="8.6" font-weight="600" fill="{INK}">Inter-pillar Pearson r across pooled Core episodes (N = {AUDIT["n_core_episodes"]:,})</text>')
+    parts.append("</svg>")
+    render_svg("\n".join(parts), "fig_ed2_mechanism_geometry", W, H)
+
+
 if __name__ == "__main__":
     build_fig2()
     build_fig3()
     build_fig4()
     build_fig5()
+    build_ed1()
+    build_ed2()
